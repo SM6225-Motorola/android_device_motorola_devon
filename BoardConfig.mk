@@ -14,6 +14,10 @@ TARGET_BOOTLOADER_BOARD_NAME := devon
 # Display
 TARGET_SCREEN_DENSITY := 400
 
+# DTB
+TARGET_DTB_LIST_WILDCARD := vendor/qcom/khaje-devon-base
+BOARD_DTBO_CFG := $(DEVICE_PATH)/dtbo.cfg
+
 # HIDL
 ODM_MANIFEST_SKUS += b bc d dc dn dnc n nc
 ODM_MANIFEST_B_FILES := $(DEVICE_PATH)/sku/manifest_b.xml
@@ -29,12 +33,8 @@ ODM_MANIFEST_NC_FILES := $(DEVICE_PATH)/sku/manifest_nc.xml
 TARGET_KERNEL_CONFIG += vendor/ext_config/devon-515.config
 
 # Kernel Modules - Vendor Boot
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load))
-BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/modules.blocklist
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.vendor_boot))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/modules.blocklist
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.recovery))
-BOOT_KERNEL_MODULES := $(strip $(shell cat $(DEVICE_PATH)/modules.load $(DEVICE_PATH)/modules.load.vendor_boot))
+BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
 
 # Partitions
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 100663296

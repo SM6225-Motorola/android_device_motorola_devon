@@ -75,5 +75,11 @@ PRODUCT_SOONG_NAMESPACES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
 
+# Vendor ramdisk - modules
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/modules.load.recovery:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules/modules.load.recovery \
+    $(LOCAL_PATH)/modules.load.charger:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules/modules.load.charger \
+    $(LOCAL_PATH)/modules.blocklist:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules/modules.blocklist
+
 # Get non-open-source specific aspects
 $(call inherit-product, vendor/motorola/devon/devon-vendor.mk)
