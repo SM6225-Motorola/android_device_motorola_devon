@@ -24,6 +24,7 @@ namespace_imports = [
     'hardware/qcom-caf/wlan',
     'vendor/motorola/sm6225-common',
     'vendor/qcom/opensource/display',
+    'device/motorola/sm6225-common',
 ]
 
 lib_fixups: lib_fixups_user_type = {
